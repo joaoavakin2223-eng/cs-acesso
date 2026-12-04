@@ -179,9 +179,60 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   buildRightPane(BuildContext context) {
+    final model = gFFI.serverModel;
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: ConnectionPage(),
+      child: Column(
+        children: [
+          if (!bind.isOutgoingOnly())
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: Colors.black, width: 3),
+              ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: model.serverId,
+                builder: (context, value, child) {
+                  final raw = value.text.replaceAll(' ', '');
+                  final parts = <String>[];
+                  for (var i = 0; i < raw.length; i += 3) {
+                    parts.add(raw.substring(i, i + 3 > raw.length ? raw.length : i + 3));
+                  }
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          parts.join(' '),
+                          style: const TextStyle(
+                            fontSize: 64,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFED1C24),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Este código acima é o que você deve falar para o suporte da CS Tecnologia',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFED1C24),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          Expanded(child: ConnectionPage()),
+        ],
+      ),
     );
   }
 
