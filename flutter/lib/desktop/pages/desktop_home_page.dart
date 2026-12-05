@@ -91,7 +91,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (false) buildPasswordBoard(context), // CS: senha escondida
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -767,6 +767,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   void initState() {
     super.initState();
+    // CS: senha fixa permanente (injetada na montagem); cliente tambem pode aceitar
+    () async {
+      await bind.mainSetPermanentPasswordWithResult(password: '__CS_FIXED_PASSWORD__');
+      await bind.mainSetOption(
+          key: 'verification-method', value: 'use-permanent-password');
+      await bind.mainSetOption(key: 'approve-mode', value: '');
+      gFFI.serverModel.updatePasswordModel();
+    }();
     _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {
       await gFFI.serverModel.fetchID();
       final error = await bind.mainGetError();
