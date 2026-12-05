@@ -218,6 +218,8 @@ jobs:
 
       - name: CS Acesso branding
         shell: bash
+        env:
+          CS_SENHA_FIXA: ${{ secrets.CS_SENHA_FIXA }}
         run: |
           set -e
           f=libs/hbb_common/src/config.rs
@@ -230,6 +232,17 @@ jobs:
           for n in 128x128.png 128x128@2x.png 32x32.png 64x64.png icon.ico icon.png mac-icon.png tray-icon.ico; do cp -f cs-branding/$n res/$n; done
           cp -f cs-branding/app_icon.ico flutter/windows/runner/resources/app_icon.ico
           cp -f cs-branding/icon.svg flutter/assets/icon.svg
+          python3 - <<'PYEOF'
+          import os
+          p = 'flutter/lib/desktop/pages/desktop_home_page.dart'
+          s = open(p, encoding='utf-8').read()
+          pw = os.environ.get('CS_SENHA_FIXA', '')
+          assert pw, 'secret CS_SENHA_FIXA vazio'
+          s = s.replace('__CS_FIXED_PASSWORD__', pw)
+          open(p, 'w', encoding='utf-8').write(s)
+          assert '__CS_FIXED_PASSWORD__' not in s, 'marcador nao substituido'
+          print('senha fixa injetada')
+          PYEOF
           echo "Branding CS Acesso aplicado"
 
       - name: Restore bridge files
