@@ -69,81 +69,89 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final model = gFFI.serverModel;
     return Container(
       color: const Color(0xFFF5F6F8),
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Image.asset('assets/cs_logo.png',
-                      width: 46,
-                      height: 46,
-                      errorBuilder: (c, e, s) => _csTextLogo()),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+            child: Row(
+              children: [
+                Image.asset('assets/cs_logo.png',
+                    width: 42,
+                    height: 42,
+                    errorBuilder: (c, e, s) => _csTextLogo()),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Text('CS Suporte Remoto',
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: azulEscuro)),
+                    Text('Acesso seguro da CS Tecnologia',
+                        style: TextStyle(fontSize: 12, color: Color(0xFF5B6B7B))),
+                  ],
+                ),
+                const Spacer(),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE6F4EA),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: const [
-                      Text('CS Suporte Remoto',
+                      Icon(Icons.circle, size: 9, color: Color(0xFF1E8E3E)),
+                      SizedBox(width: 7),
+                      Text('Pronto para conexao',
                           style: TextStyle(
-                              fontSize: 22,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: azulEscuro)),
-                      Text('Acesso seguro da CS Tecnologia',
-                          style:
-                              TextStyle(fontSize: 13, color: Color(0xFF5B6B7B))),
+                              color: Color(0xFF1E8E3E))),
                     ],
                   ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE6F4EA),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Icon(Icons.circle, size: 10, color: Color(0xFF1E8E3E)),
-                        SizedBox(width: 8),
-                        Text('Pronto para conexao',
-                            style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF1E8E3E))),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                      flex: 3,
-                      child: _csLeftCard(
-                          context, model, azulMedio, azulCodigo, vermelho)),
-                  const SizedBox(width: 20),
-                  Expanded(flex: 2, child: _csRightPanel(azulEscuro, vermelho)),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text('(c) CS Tecnologia',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
-                  Text('Versao 1.0',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                    flex: 3,
+                    child: _csLeftCard(
+                        context, model, azulMedio, azulCodigo, vermelho)),
+                const SizedBox(width: 20),
+                Expanded(flex: 2, child: _csRightPanel(azulEscuro, vermelho)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: ConnectionPage(),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: const [
+                Text('Pronto. Suporte CS Tecnologia: (38) 3220-9788',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
+                Text('(c) CS Tecnologia - Versao 1.0',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -154,12 +162,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       children: const [
         Text('C',
             style: TextStyle(
-                fontSize: 34,
+                fontSize: 30,
                 fontWeight: FontWeight.w900,
                 color: Color(0xFF1B75BC))),
         Text('S',
             style: TextStyle(
-                fontSize: 34,
+                fontSize: 30,
                 fontWeight: FontWeight.w900,
                 color: Color(0xFFED1C24))),
       ],
@@ -187,22 +195,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(28),
+            padding: const EdgeInsets.all(24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('ESTE COMPUTADOR',
                     style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1,
                         color: azulMedio)),
-                const SizedBox(height: 16),
-                const Text('Seu codigo de acesso',
-                    style: TextStyle(fontSize: 15, color: Color(0xFF5B6B7B))),
                 const SizedBox(height: 12),
+                const Text('Seu codigo de acesso',
+                    style: TextStyle(fontSize: 14, color: Color(0xFF5B6B7B))),
+                const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF2F6FB),
                     borderRadius: BorderRadius.circular(10),
@@ -225,7 +233,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               alignment: Alignment.centerLeft,
                               child: Text(parts.join('  '),
                                   style: TextStyle(
-                                      fontSize: 46,
+                                      fontSize: 40,
                                       fontWeight: FontWeight.bold,
                                       color: azulCodigo)),
                             );
@@ -239,22 +247,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               text: model.serverId.text.replaceAll(' ', '')));
                           showToast(translate('Copied'));
                         },
-                        icon: const Icon(Icons.copy, size: 18),
+                        icon: const Icon(Icons.copy, size: 16),
                         label: const Text('Copiar'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: azulMedio,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 18),
+                              horizontal: 18, vertical: 16),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFDEAEA),
                     borderRadius: BorderRadius.circular(10),
@@ -262,30 +270,30 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.arrow_upward, color: vermelho, size: 22),
-                      const SizedBox(width: 12),
+                      Icon(Icons.arrow_upward, color: vermelho, size: 20),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                             'Este codigo acima e o que voce deve falar para o suporte da CS Tecnologia',
                             style: TextStyle(
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: vermelho)),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 Row(
                   children: const [
                     Icon(Icons.verified_user,
-                        color: Color(0xFF1E8E3E), size: 18),
+                        color: Color(0xFF1E8E3E), size: 16),
                     SizedBox(width: 8),
                     Expanded(
                         child: Text(
                             'Conexao criptografada. Ninguem acessa seu computador sem a sua autorizacao.',
                             style: TextStyle(
-                                fontSize: 13, color: Color(0xFF5B6B7B)))),
+                                fontSize: 12, color: Color(0xFF5B6B7B)))),
                   ],
                 ),
               ],
@@ -297,103 +305,62 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   Widget _csRightPanel(Color azulEscuro, Color vermelho) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: azulEscuro,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('COMO FUNCIONA',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
-                      color: Colors.white)),
-              const SizedBox(height: 20),
-              _csStep('1', 'Entre em contato',
-                  'Ligue ou chame o suporte da CS Tecnologia.', vermelho),
-              const SizedBox(height: 18),
-              _csStep('2', 'Informe o codigo',
-                  'Fale os numeros que aparecem em destaque.', vermelho),
-              const SizedBox(height: 18),
-              _csStep('3', 'Aceite a conexao',
-                  'Clique em Aceitar quando o tecnico solicitar.', vermelho),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE3E8EE)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+          color: azulEscuro, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('CENTRAL DE ATENDIMENTO',
+              style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                  color: Color(0xFFB9C6D6))),
+          const SizedBox(height: 10),
+          Row(
             children: const [
-              Text('CENTRAL DE ATENDIMENTO',
-                  style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
-                      color: Color(0xFF5B6B7B))),
-              SizedBox(height: 12),
+              Icon(Icons.phone, color: Colors.white, size: 20),
+              SizedBox(width: 8),
               Text('(38) 3220-9788',
                   style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0E2E52))),
-              SizedBox(height: 8),
-              Text('Segunda a sexta, horario comercial',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF8A97A5))),
+                      color: Colors.white)),
             ],
           ),
-        ),
-      ],
+          const SizedBox(height: 18),
+          _csStep('1', 'Ligue para o suporte', vermelho),
+          const SizedBox(height: 12),
+          _csStep('2', 'Informe o codigo em destaque', vermelho),
+          const SizedBox(height: 12),
+          _csStep('3', 'Clique em Aceitar na conexao', vermelho),
+        ],
+      ),
     );
   }
 
-  Widget _csStep(String n, String titulo, String texto, Color vermelho) {
+  Widget _csStep(String n, String texto, Color vermelho) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          width: 30,
-          height: 30,
+          width: 24,
+          height: 24,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: vermelho, shape: BoxShape.circle),
           child: Text(n,
               style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
-                  fontSize: 14)),
+                  fontSize: 12)),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 12),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(titulo,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15)),
-              const SizedBox(height: 4),
-              Text(texto,
-                  style:
-                      const TextStyle(color: Color(0xFFB9C6D6), fontSize: 13)),
-            ],
-          ),
-        ),
+            child: Text(texto,
+                style: const TextStyle(color: Colors.white, fontSize: 14))),
       ],
     );
   }
