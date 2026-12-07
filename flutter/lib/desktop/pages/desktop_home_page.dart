@@ -58,16 +58,344 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final isIncomingOnly = bind.isIncomingOnly();
-    return _buildBlock(
-        child: Row(
+    return _buildBlock(child: _csHome(context));
+  }
+
+  Widget _csHome(BuildContext context) {
+    const azulEscuro = Color(0xFF0E2E52);
+    const azulMedio = Color(0xFF1B5EA8);
+    const azulCodigo = Color(0xFF13365F);
+    const vermelho = Color(0xFFED1C24);
+    final model = gFFI.serverModel;
+    return Container(
+      color: const Color(0xFFF5F6F8),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Image.asset('assets/cs_logo.png',
+                      width: 46,
+                      height: 46,
+                      errorBuilder: (c, e, s) => _csTextLogo()),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      Text('CS Suporte Remoto',
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: azulEscuro)),
+                      Text('Acesso seguro da CS Tecnologia',
+                          style:
+                              TextStyle(fontSize: 13, color: Color(0xFF5B6B7B))),
+                    ],
+                  ),
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE6F4EA),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: const [
+                        Icon(Icons.circle, size: 10, color: Color(0xFF1E8E3E)),
+                        SizedBox(width: 8),
+                        Text('Pronto para conexao',
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1E8E3E))),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                      flex: 3,
+                      child: _csLeftCard(
+                          context, model, azulMedio, azulCodigo, vermelho)),
+                  const SizedBox(width: 20),
+                  Expanded(flex: 2, child: _csRightPanel(azulEscuro, vermelho)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: const [
+                  Text('(c) CS Tecnologia',
+                      style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
+                  Text('Versao 1.0',
+                      style: TextStyle(fontSize: 12, color: Color(0xFF8A97A5))),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _csTextLogo() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: const [
+        Text('C',
+            style: TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF1B75BC))),
+        Text('S',
+            style: TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFFED1C24))),
+      ],
+    );
+  }
+
+  Widget _csLeftCard(BuildContext context, ServerModel model, Color azulMedio,
+      Color azulCodigo, Color vermelho) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE3E8EE)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 6,
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+              gradient: LinearGradient(
+                  colors: [Color(0xFF1B5EA8), Color(0xFFED1C24)]),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('ESTE COMPUTADOR',
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1,
+                        color: azulMedio)),
+                const SizedBox(height: 16),
+                const Text('Seu codigo de acesso',
+                    style: TextStyle(fontSize: 15, color: Color(0xFF5B6B7B))),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF2F6FB),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFDCE6F2)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: model.serverId,
+                          builder: (context, value, child) {
+                            final raw = value.text.replaceAll(' ', '');
+                            final parts = <String>[];
+                            for (var i = 0; i < raw.length; i += 3) {
+                              parts.add(raw.substring(
+                                  i, i + 3 > raw.length ? raw.length : i + 3));
+                            }
+                            return FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(parts.join('  '),
+                                  style: TextStyle(
+                                      fontSize: 46,
+                                      fontWeight: FontWeight.bold,
+                                      color: azulCodigo)),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          Clipboard.setData(ClipboardData(
+                              text: model.serverId.text.replaceAll(' ', '')));
+                          showToast(translate('Copied'));
+                        },
+                        icon: const Icon(Icons.copy, size: 18),
+                        label: const Text('Copiar'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: azulMedio,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 18),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFDEAEA),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.arrow_upward, color: vermelho, size: 22),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                            'Este codigo acima e o que voce deve falar para o suporte da CS Tecnologia',
+                            style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: vermelho)),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: const [
+                    Icon(Icons.verified_user,
+                        color: Color(0xFF1E8E3E), size: 18),
+                    SizedBox(width: 8),
+                    Expanded(
+                        child: Text(
+                            'Conexao criptografada. Ninguem acessa seu computador sem a sua autorizacao.',
+                            style: TextStyle(
+                                fontSize: 13, color: Color(0xFF5B6B7B)))),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _csRightPanel(Color azulEscuro, Color vermelho) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: azulEscuro,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('COMO FUNCIONA',
+                  style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1,
+                      color: Colors.white)),
+              const SizedBox(height: 20),
+              _csStep('1', 'Entre em contato',
+                  'Ligue ou chame o suporte da CS Tecnologia.', vermelho),
+              const SizedBox(height: 18),
+              _csStep('2', 'Informe o codigo',
+                  'Fale os numeros que aparecem em destaque.', vermelho),
+              const SizedBox(height: 18),
+              _csStep('3', 'Aceite a conexao',
+                  'Clique em Aceitar quando o tecnico solicitar.', vermelho),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE3E8EE)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              Text('CENTRAL DE ATENDIMENTO',
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1,
+                      color: Color(0xFF5B6B7B))),
+              SizedBox(height: 12),
+              Text('(38) 3220-9788',
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0E2E52))),
+              SizedBox(height: 8),
+              Text('Segunda a sexta, horario comercial',
+                  style: TextStyle(fontSize: 13, color: Color(0xFF8A97A5))),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _csStep(String n, String titulo, String texto, Color vermelho) {
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        buildLeftPane(context),
-        if (!isIncomingOnly) const VerticalDivider(width: 1),
-        if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
+        Container(
+          width: 30,
+          height: 30,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: vermelho, shape: BoxShape.circle),
+          child: Text(n,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14)),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(titulo,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15)),
+              const SizedBox(height: 4),
+              Text(texto,
+                  style:
+                      const TextStyle(color: Color(0xFFB9C6D6), fontSize: 13)),
+            ],
+          ),
+        ),
       ],
-    ));
+    );
   }
 
   Widget _buildBlock({required Widget child}) {
