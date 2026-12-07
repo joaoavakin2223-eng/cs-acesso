@@ -1303,6 +1303,19 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
   }
 
   Widget password(BuildContext context) {
+    return _Card(title: 'Password', children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: _kContentHMargin, vertical: 10),
+        child: const Text(
+          'A senha de acesso e definida pela CS Tecnologia e nao pode ser alterada.',
+          style: TextStyle(fontSize: 13),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _passwordOriginalCS(BuildContext context) {
     return ChangeNotifierProvider.value(
         value: gFFI.serverModel,
         child: Consumer<ServerModel>(builder: ((context, model, child) {
